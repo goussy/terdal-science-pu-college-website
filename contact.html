@@ -1,39 +1,82 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contact | Terdal Science PU College Athani</title>
-<meta name="description" content="Official website of Terdal Science PU College Athani. Discover academics, admissions, facilities, activities and college life.">
-<meta name="theme-color" content="#062b52">
-<link rel="stylesheet" href="assets/styles.css">
+<html lang="en">
 
-</head><body>
-<!-- Standalone version: CSS, JS and school logo are embedded for reliable local opening. -->
-<div id="site-header"></div>
-<main><section class="page-hero"><div class="container reveal"><div class="eyebrow">Contact</div><h1>Let's connect.</h1><p class="lead">Official college contact details can be inserted here once verified.</p></div></section>
-<section class="section"><div class="container form-wrap"><div class="reveal"><div class="card"><div class="icon">⌂</div><h3>College Address</h3><p>[Official College Address]</p></div><div class="card" style="margin-top:16px"><div class="icon">☎</div><h3>Phone & Email</h3><p>[Official Phone Number]<br>[Official Email Address]</p></div><div class="card" style="margin-top:16px"><div class="icon">◉</div><h3>Map</h3><p>Google Maps embed can be added after the official location is verified.</p></div></div>
-<div class="form-card reveal"><h3>Send a message</h3><form data-demo><div class="form-grid"><div class="field"><label>Name *</label><input required></div><div class="field"><label>Phone *</label><input required pattern="[0-9+()\- ]{8,}"></div><div class="field full"><label>Email</label><input type="email"></div><div class="field full"><label>Subject</label><input required></div><div class="field full"><label>Message</label><textarea required></textarea></div></div><button class="btn btn-primary" style="margin-top:18px">Send Message →</button><div class="form-message"></div></form></div></div></section></main>
-<div id="site-footer"></div>
-<div class="float-actions"><a class="whatsapp" href="https://wa.me/" aria-label="WhatsApp">WA</a><a class="call" href="tel:" aria-label="Call">☎</a></div>
-<script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact | Terdal Science PU College Athani</title>
+  <meta name="description"
+    content="Official website of Terdal Science PU College Athani. Discover academics, admissions, facilities, activities and college life.">
+  <meta name="theme-color" content="#062b52">
+  <link rel="stylesheet" href="assets/styles.css">
 
-const school = {
-  name: "Terdal Science PU College Athani",
-  shortName: "Terdal Science PU College Athani",
-  city: "Athani - 591304",
-  phone: "[Official Phone Number]",
-  email: "[teradalcollege@gmail.com]",
-  whatsapp: "[WhatsApp Number]"
-};
+</head>
 
-const navItems = [
-  ["index.html","Home"],["about.html","About"],["academics.html","Academics"],
-  ["admissions.html","Admissions"],["facilities.html","Facilities"],["activities.html","Activities"],
-  ["achievements.html","Achievements"],["gallery.html","Gallery"],["news.html","News"],["contact.html","Contact"]
-];
+<body>
+  <!-- Standalone version: CSS, JS and school logo are embedded for reliable local opening. -->
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="eyebrow">Contact</div>
+        <h1>Let's connect.</h1>
+        <p class="lead">Official college contact details can be inserted here once verified.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container form-wrap">
+        <div class="reveal">
+          <div class="card">
+            <div class="icon">⌂</div>
+            <h3>College Address</h3>
+            <p>Terdal Science PU College Athani-591304</p>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <div class="icon">☎</div>
+            <h3>Phone & Email</h3>
+            <p>9945943869<br>terdalsciencepucollege@gmail.com</p>
+          </div>
+         
+        </div>
+        <div class="form-card reveal">
+          <h3>Send a message</h3>
+          <form data-demo>
+            <div class="form-grid">
+              <div class="field"><label>Name *</label><input required></div>
+              <div class="field"><label>Phone *</label><input required pattern="[0-9+()\- ]{8,}"></div>
+              <div class="field full"><label>Email</label><input type="email"></div>
+              <div class="field full"><label>Subject</label><input required></div>
+              <div class="field full"><label>Message</label><textarea required></textarea></div>
+            </div><button class="btn btn-primary" style="margin-top:18px">Send Message →</button>
+            <div class="form-message"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <div class="float-actions"><a class="whatsapp" href="https://wa.me/" aria-label="WhatsApp">WA</a><a class="call"
+      href="tel:" aria-label="Call">☎</a></div>
+  <script>
 
-function header(){
-  const current = location.pathname.split("/").pop() || "index.html";
-  return `
+    const school = {
+      name: "Terdal Science PU College Athani",
+      shortName: "Terdal Science PU College Athani",
+      city: "Athani - 591304",
+      phone: "9945943869",
+      email: "terdalsciencepucollege@gmail.com",
+      whatsapp: "9945943869"
+    };
+
+    const navItems = [
+      ["index.html", "Home"], ["about.html", "About"], ["academics.html", "Academics"],
+      ["admissions.html", "Admissions"], ["facilities.html", "Facilities"], ["activities.html", "Activities"],
+      ["achievements.html", "Achievements"], ["gallery.html", "Gallery"], ["news.html", "News"], ["contact.html", "Contact"]
+    ];
+
+    function header() {
+      const current = location.pathname.split("/").pop() || "index.html";
+      return `
   <header class="nav" id="navbar"><div class="container nav-inner">
     <a class="brand" href="index.html" aria-label="Home">
       <img src="/assets/logo.png" alt="${school.name} logo">
@@ -41,18 +84,18 @@ function header(){
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-      ${navItems.map(([href,label])=>`<a href="${href}" class="${current===href?'active':''}">${label}</a>`).join("")}
+      ${navItems.map(([href, label]) => `<a href="${href}" class="${current === href ? 'active' : ''}">${label}</a>`).join("")}
       <a class="btn btn-primary nav-cta" href="admissions.html">Admission Enquiry</a>
     </nav>
   </div></header>`;
-}
+    }
 
-function footer(){
-  return `<footer class="footer"><div class="container">
+    function footer() {
+      return `<footer class="footer"><div class="container">
     <div class="footer-grid">
        <div><a class="footer-brand" href="index.html"><img src="/assets/logo.png" alt=""><span>${school.name}</span></a>
       <p>Building a thoughtful, disciplined and inspiring learning environment for young minds.</p></div>
-      <div><h3>Explore</h3>${navItems.slice(0,5).map(([h,l])=>`<a href="${h}">${l}</a>`).join("")}</div>
+      <div><h3>Explore</h3>${navItems.slice(0, 5).map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</div>
       <div><h3>College</h3><a href="activities.html">Activities</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="news.html">News & Events</a></div>
       <div><h3>Contact</h3><a href="tel:${school.phone}">${school.phone}</a><a href="mailto:${school.email}">${school.email}</a><span>${school.city}</span></div>
     </div>
@@ -65,106 +108,111 @@ function footer(){
 					    </small></span>
     </div>
   </footer>`;
-}
+    }
 
 
-function mount(){
-  document.querySelector("#site-header")?.insertAdjacentHTML("afterbegin",header());
-  document.querySelector("#site-footer")?.insertAdjacentHTML("afterbegin",footer());
+    function mount() {
+      document.querySelector("#site-header")?.insertAdjacentHTML("afterbegin", header());
+      document.querySelector("#site-footer")?.insertAdjacentHTML("afterbegin", footer());
 
-  const navbar=document.querySelector("#navbar");
-  const menu=document.querySelector("#menuBtn");
-  const links=document.querySelector("#navLinks");
-  menu?.addEventListener("click",()=>{
-    const open=links.classList.toggle("open");
-    menu.setAttribute("aria-expanded",open);
-    menu.textContent=open?"×":"☰";
-  });
-  links?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open"); if(menu){menu.textContent="☰";menu.setAttribute("aria-expanded","false")}}));
-  window.addEventListener("scroll",()=>navbar?.classList.toggle("scrolled",scrollY>10),{passive:true});
+      const navbar = document.querySelector("#navbar");
+      const menu = document.querySelector("#menuBtn");
+      const links = document.querySelector("#navLinks");
+      menu?.addEventListener("click", () => {
+        const open = links.classList.toggle("open");
+        menu.setAttribute("aria-expanded", open);
+        menu.textContent = open ? "×" : "☰";
+      });
+      links?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); if (menu) { menu.textContent = "☰"; menu.setAttribute("aria-expanded", "false") } }));
+      window.addEventListener("scroll", () => navbar?.classList.toggle("scrolled", scrollY > 10), { passive: true });
 
-  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-  document.querySelector("#year")?.replaceChildren(document.createTextNode(new Date().getFullYear()));
-  const waNumber = String(school.whatsapp || "").replace(/\D/g, "");
-  document.querySelectorAll("[data-school-whatsapp]").forEach(link => {
-    if(waNumber.length >= 10){
-      link.href = `https://wa.me/${waNumber}`;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    } else {
-      link.href = "#";
-      link.addEventListener("click", event => {
-        event.preventDefault();
-        alert("The school's WhatsApp number has not been configured yet.");
+      const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target) } }), { threshold: .12 });
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+      document.querySelector("#year")?.replaceChildren(document.createTextNode(new Date().getFullYear()));
+      const waNumber = String(school.whatsapp || "").replace(/\D/g, "");
+      document.querySelectorAll("[data-school-whatsapp]").forEach(link => {
+        if (waNumber.length >= 10) {
+          link.href = `https://wa.me/${waNumber}`;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        } else {
+          link.href = "#";
+          link.addEventListener("click", event => {
+            event.preventDefault();
+            alert("The school's WhatsApp number has not been configured yet.");
+          });
+        }
       });
     }
-  });
-}
-document.addEventListener("DOMContentLoaded",mount);
+    document.addEventListener("DOMContentLoaded", mount);
 
-function submitForm(form){
-  form.addEventListener("submit",e=>{
-    e.preventDefault();
-    const msg=form.querySelector(".form-message");
-    if(!form.checkValidity()){form.reportValidity();return;}
+    function submitForm(form) {
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const msg = form.querySelector(".form-message");
+        if (!form.checkValidity()) { form.reportValidity(); return; }
 
-    // WhatsApp numbers must use international format with country code,
-    // digits only (for India, for example: 91XXXXXXXXXX).
-    const whatsappNumber = String(school.whatsapp || "").replace(/\D/g, "");
-    if(!whatsappNumber || whatsappNumber.length < 10){
-      msg.style.display="block";
-      msg.textContent="The school's WhatsApp number has not been configured yet. Please contact the website administrator.";
-      return;
+        // WhatsApp numbers must use international format with country code,
+        // digits only (for India, for example: 91XXXXXXXXXX).
+        const whatsappNumber = String(school.whatsapp || "").replace(/\D/g, "");
+        if (!whatsappNumber || whatsappNumber.length < 10) {
+          msg.style.display = "block";
+          msg.textContent = "The school's WhatsApp number has not been configured yet. Please contact the website administrator.";
+          return;
+        }
+
+        const fields = form.querySelectorAll("input, textarea, select");
+        const values = Array.from(fields).map(el => (el.value || "").trim());
+        const [name, phone, email, subject, message] = values;
+        const whatsappText = [
+          `New website enquiry — ${school.name}`,
+          `Name: ${name}`,
+          `Phone: ${phone}`,
+          email ? `Email: ${email}` : "",
+          `Subject: ${subject}`,
+          `Message: ${message}`
+        ].filter(Boolean).join("\n");
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+
+        // Open WhatsApp with the visitor's message pre-filled. The visitor must
+        // press Send in WhatsApp; a static HTML page cannot silently send it.
+        const whatsappWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        msg.style.display = "block";
+        msg.textContent = whatsappWindow
+          ? "WhatsApp opened with your enquiry. Please press Send in WhatsApp to deliver it to the school."
+          : "Your enquiry is ready. If WhatsApp did not open, allow pop-ups and try again.";
+        if (whatsappWindow) form.reset();
+      });
     }
+    document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("form[data-demo]").forEach(submitForm));
 
-    const fields = form.querySelectorAll("input, textarea, select");
-    const values = Array.from(fields).map(el => (el.value || "").trim());
-    const [name, phone, email, subject, message] = values;
-    const whatsappText = [
-      `New website enquiry — ${school.name}`,
-      `Name: ${name}`,
-      `Phone: ${phone}`,
-      email ? `Email: ${email}` : "",
-      `Subject: ${subject}`,
-      `Message: ${message}`
-    ].filter(Boolean).join("\n");
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
-
-    // Open WhatsApp with the visitor's message pre-filled. The visitor must
-    // press Send in WhatsApp; a static HTML page cannot silently send it.
-    const whatsappWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    msg.style.display="block";
-    msg.textContent = whatsappWindow
-      ? "WhatsApp opened with your enquiry. Please press Send in WhatsApp to deliver it to the school."
-      : "Your enquiry is ready. If WhatsApp did not open, allow pop-ups and try again.";
-    if(whatsappWindow) form.reset();
-  });
-}
-document.addEventListener("DOMContentLoaded",()=>document.querySelectorAll("form[data-demo]").forEach(submitForm));
-
-const galleryData = [
- ["Campus","https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85","Campus atmosphere"],
- ["Academics","https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85","Learning environment"],
- ["Activities","https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=85","Student activity"],
- ["Sports","https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=85","Sports and wellness"],
- ["Events","https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=1200&q=85","School event"],
- ["Classrooms","https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=85","Classroom"],
- ["Campus","https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=85","Campus life"],
- ["Activities","https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=85","Creative learning"],
- ["Events","https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85","Learning together"]
-];
-function initGallery(){
- const grid=document.querySelector("#galleryGrid"); if(!grid)return;
- const tabs=document.querySelectorAll(".tab"); let active="All";
- function render(){grid.innerHTML=galleryData.filter(x=>active==="All"||x[0]===active).map((x,i)=>`<div class="gallery-item reveal visible" data-i="${galleryData.indexOf(x)}"><img loading="lazy" src="${x[1]}" alt="${x[2]}"><div class="gallery-overlay">${x[2]}</div></div>`).join("");
- grid.querySelectorAll(".gallery-item").forEach(item=>item.addEventListener("click",()=>openLightbox(+item.dataset.i))); }
- tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.classList.remove("active"));t.classList.add("active");active=t.dataset.filter;render()})); render();
-}
-let lbIndex=0;
-function openLightbox(i){const lb=document.querySelector("#lightbox"); if(!lb)return;lbIndex=i;lb.classList.add("open");updateLb();document.body.classList.add("menu-open")}
-function updateLb(){const x=galleryData[lbIndex];const img=document.querySelector("#lbImage");if(img){img.src=x[1];img.alt=x[2]}}
-function closeLb(){document.querySelector("#lightbox")?.classList.remove("open");document.body.classList.remove("menu-open")}
-document.addEventListener("DOMContentLoaded",()=>{initGallery();document.querySelector("#lbClose")?.addEventListener("click",closeLb);document.querySelector("#lbPrev")?.addEventListener("click",()=>{lbIndex=(lbIndex-1+galleryData.length)%galleryData.length;updateLb()});document.querySelector("#lbNext")?.addEventListener("click",()=>{lbIndex=(lbIndex+1)%galleryData.length;updateLb()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")document.querySelector("#lightbox.open")&&(lbIndex=(lbIndex-1+galleryData.length)%galleryData.length,updateLb());if(e.key==="ArrowRight")document.querySelector("#lightbox.open")&&(lbIndex=(lbIndex+1)%galleryData.length,updateLb())})});
+    const galleryData = [
+      ["Campus", "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85", "Campus atmosphere"],
+      ["Academics", "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85", "Learning environment"],
+      ["Activities", "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=85", "Student activity"],
+      ["Sports", "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=85", "Sports and wellness"],
+      ["Events", "https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=1200&q=85", "School event"],
+      ["Classrooms", "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=85", "Classroom"],
+      ["Campus", "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=85", "Campus life"],
+      ["Activities", "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=85", "Creative learning"],
+      ["Events", "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=85", "Learning together"]
+    ];
+    function initGallery() {
+      const grid = document.querySelector("#galleryGrid"); if (!grid) return;
+      const tabs = document.querySelectorAll(".tab"); let active = "All";
+      function render() {
+        grid.innerHTML = galleryData.filter(x => active === "All" || x[0] === active).map((x, i) => `<div class="gallery-item reveal visible" data-i="${galleryData.indexOf(x)}"><img loading="lazy" src="${x[1]}" alt="${x[2]}"><div class="gallery-overlay">${x[2]}</div></div>`).join("");
+        grid.querySelectorAll(".gallery-item").forEach(item => item.addEventListener("click", () => openLightbox(+item.dataset.i)));
+      }
+      tabs.forEach(t => t.addEventListener("click", () => { tabs.forEach(x => x.classList.remove("active")); t.classList.add("active"); active = t.dataset.filter; render() })); render();
+    }
+    let lbIndex = 0;
+    function openLightbox(i) { const lb = document.querySelector("#lightbox"); if (!lb) return; lbIndex = i; lb.classList.add("open"); updateLb(); document.body.classList.add("menu-open") }
+    function updateLb() { const x = galleryData[lbIndex]; const img = document.querySelector("#lbImage"); if (img) { img.src = x[1]; img.alt = x[2] } }
+    function closeLb() { document.querySelector("#lightbox")?.classList.remove("open"); document.body.classList.remove("menu-open") }
+    document.addEventListener("DOMContentLoaded", () => { initGallery(); document.querySelector("#lbClose")?.addEventListener("click", closeLb); document.querySelector("#lbPrev")?.addEventListener("click", () => { lbIndex = (lbIndex - 1 + galleryData.length) % galleryData.length; updateLb() }); document.querySelector("#lbNext")?.addEventListener("click", () => { lbIndex = (lbIndex + 1) % galleryData.length; updateLb() }); document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") document.querySelector("#lightbox.open") && (lbIndex = (lbIndex - 1 + galleryData.length) % galleryData.length, updateLb()); if (e.key === "ArrowRight") document.querySelector("#lightbox.open") && (lbIndex = (lbIndex + 1) % galleryData.length, updateLb()) }) });
   </script>
-</script></body></html>
+  </script>
+</body>
+
+</html>
