@@ -45,15 +45,16 @@
               <div class="field"><label>Student Name *</label><input required name="student"></div>
               <div class="field"><label>Phone *</label><input required pattern="[0-9+()\- ]{8,}" name="phone"></div>
               <div class="field"><label>Email</label><input type="email" name="email"></div>
-              <div class="field full"><label>Class Applying For *</label><select required>
+              <div class="field full"><label>Class Applying For *</label>
+                <select required name="classApplyingFor">
                   <option value="">Select class</option>
-                  <option>1st Year Science</option>
-                  <option>2nd Year Science</option>
-                </select></div>
-              <div class="field full"><label>Message</label><textarea name="message"
-                  placeholder="Tell us how we can help..."></textarea></div>
-            </div><button class="btn btn-primary" style="margin-top:18px" type="submit">Submit Enquiry →</button>
-            <div class="form-message"></div>
+                  <option value="1st Year Science">1st Year Science</option>
+                  <option value="2nd Year Science">2nd Year Science</option>
+                </select>
+                <div class="field full"><label>Message</label><textarea name="message"
+                    placeholder="Tell us how we can help..."></textarea></div>
+              </div><button class="btn btn-primary" style="margin-top:18px" type="submit">Submit Enquiry →</button>
+              <div class="form-message"></div>
           </form>
         </div>
       </div>
@@ -63,22 +64,17 @@
   <div class="float-actions">
 
     <!-- WhatsApp Principal -->
-    <a class="whatsapp"
-       href="https://wa.me/9945943869"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Chat with Principal on WhatsApp">
-        WA
+    <a class="whatsapp" href="https://wa.me/9945943869" target="_blank" rel="noopener noreferrer"
+      aria-label="Chat with Principal on WhatsApp">
+      WA
     </a>
 
     <!-- Call Principal -->
-    <a class="call"
-       href="tel:9945943869"
-       aria-label="Call Principal">
-        ☎
+    <a class="call" href="tel:9945943869" aria-label="Call Principal">
+      ☎
     </a>
 
-</div>
+  </div>
   <script>
 
     const school = {
@@ -87,8 +83,10 @@
       city: "Athani - 591304",
       phone: "9945943869",
       email: "terdalsciencepucollege@gmail.com",
-      whatsapp: "[WhatsApp Number]"
+      whatsapp: "919945943869"
     };
+
+
 
     const navItems = [
       ["index.html", "Home"], ["about.html", "About"], ["academics.html", "Academics"],
@@ -158,56 +156,95 @@
     // Admissions enquiry form: open a pre-filled WhatsApp message for the school.
     // The visitor must press Send in WhatsApp to deliver the enquiry.
     // ---------------------------------------------------------------------------
-    function submitForm(form) {
-      form.addEventListener("submit", (event) => {
+    // ============================================
+// ADMISSION ENQUIRY - WHATSAPP INTEGRATION
+// ============================================
+
+function submitForm(form) {
+
+    form.addEventListener("submit", function (event) {
+
         event.preventDefault();
 
+        // Validate form
         if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
+            form.reportValidity();
+            return;
         }
 
         const status = form.querySelector(".form-message");
+
+        // Collect form data
         const formData = new FormData(form);
+
         const enquiry = {
-          parent: String(formData.get("parent") || "").trim(),
-          student: String(formData.get("student") || "").trim(),
-          phone: String(formData.get("phone") || "").trim(),
-          email: String(formData.get("email") || "").trim(),
-          applyingFor: String(formData.get("classApplyingFor") || "").trim(),
-          message: String(formData.get("message") || "").trim()
+            parent: String(formData.get("parent") || "").trim(),
+            student: String(formData.get("student") || "").trim(),
+            phone: String(formData.get("phone") || "").trim(),
+            email: String(formData.get("email") || "").trim(),
+            applyingFor: String(formData.get("classApplyingFor") || "").trim(),
+            message: String(formData.get("message") || "").trim()
         };
 
-        const whatsappNumber = String(school.whatsapp || "").replace(/\\D/g, "");
+        // School WhatsApp number
+        const whatsappNumber = String(school.whatsapp).replace(/\D/g, "");
+
         if (!whatsappNumber) {
-          status.style.display = "block";
-          status.textContent = "The school's WhatsApp number is not configured yet. Please contact the school directly.";
-          return;
+            status.style.display = "block";
+            status.textContent =
+                "WhatsApp number is not configured. Please contact the college directly.";
+            return;
         }
 
+        // Prepare WhatsApp message
         const whatsappMessage = [
-          `New Admission Enquiry - ${school.name}`,
-          "",
-          `Parent Name: ${enquiry.parent}`,
-          `Student Name: ${enquiry.student}`,
-          `Phone: ${enquiry.phone}`,
-          enquiry.email ? `Email: ${enquiry.email}` : "",
-          `Class Applying For: ${enquiry.applyingFor}`,
-          enquiry.message ? `Message: ${enquiry.message}` : ""
-        ].filter(Boolean).join("\\n");
+            `NEW ADMISSION ENQUIRY`,
+            ``,
+            `College: ${school.name}`,
+            ``,
+            `Parent Name: ${enquiry.parent}`,
+            `Student Name: ${enquiry.student}`,
+            `Phone Number: ${enquiry.phone}`,
+            `Email: ${enquiry.email || "Not provided"}`,
+            `Class Applying For: ${enquiry.applyingFor}`,
+            ``,
+            `Message: ${enquiry.message || "No additional message"}`
+        ].join("\n");
 
-        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-        const whatsappWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        // Generate WhatsApp URL
+        const whatsappUrl =
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
-        status.style.display = "block";
+        // Open WhatsApp directly from the user's submit action
+        const whatsappWindow = window.open(whatsappUrl, "_blank");
+
         if (whatsappWindow) {
-          status.textContent = "Your enquiry is ready in WhatsApp. Please press Send there to deliver it to the school.";
-          form.reset();
+
+            // Security protection without breaking window detection
+            whatsappWindow.opener = null;
+
+            status.style.display = "block";
+            status.style.color = "#16803c";
+
+            status.textContent =
+                "Your admission enquiry is ready in WhatsApp. Please press SEND to share it with the college.";
+
+            form.reset();
+
         } else {
-          status.textContent = "Your enquiry is ready, but the browser blocked the WhatsApp window. Please allow pop-ups and submit again.";
+
+            status.style.display = "block";
+            status.style.color = "#dc2626";
+
+            status.textContent =
+                "Unable to open WhatsApp. Please allow pop-ups for this website and try again.";
         }
-      });
-    }
+
+    });
+
+}
+
+
 
     document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll("form[data-demo]").forEach(submitForm);
